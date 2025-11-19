@@ -1,49 +1,155 @@
-# Getting Started with Create React App
+# ApplyBotX Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React frontend for the ApplyBotX AI-powered job application automation system. This application integrates seamlessly with n8n workflows to provide automated resume processing and intelligent job application generation.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Core Functionality
+- **Secure Resume Upload**: Upload and process PDF/DOC/DOCX resume files
+- **AI-Powered Job Applications**: Automated email generation and sending
+- **Real-time Status Updates**: Live feedback on all operations
+- **Responsive Design**: Works perfectly on desktop and mobile devices
+
+### Technical Integration
+- **N8n Webhook Integration**: Direct connection to n8n automation workflows
+- **File Validation**: Client-side validation for resume files
+- **Error Handling**: Comprehensive error management and user feedback
+- **Modern UI/UX**: Professional gradient design with smooth animations
+
+## 🛠️ Installation & Setup
+
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn package manager
+- Active n8n instance with configured webhooks
+
+### Quick Start
+
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Environment Configuration**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and configure your n8n webhook URLs:
+   ```env
+   REACT_APP_N8N_RESUME_WEBHOOK=https://your-n8n-instance.com/webhook/resume-upload
+   REACT_APP_N8N_JOB_APPLICATION_WEBHOOK=https://your-n8n-instance.com/webhook/job-application
+   ```
+
+3. **Start Development Server**
+   ```bash
+   npm start
+   ```
+   
+   The application will be available at `http://localhost:3000`
+
+## 🔧 N8n Backend Configuration
+
+### Required N8n Workflows
+
+#### 1. Resume Upload Workflow
+**Webhook Trigger**: `/webhook/resume-upload`
+**Expected Input**:
+```json
+{
+  "userName": "string",
+  "userEmail": "string", 
+  "action": "resume_upload",
+  "resumeFile": "file",
+  "fileName": "string",
+  "fileSize": "number",
+  "fileType": "string",
+  "timestamp": "ISO string"
+}
+```
+
+#### 2. Job Application Workflow  
+**Webhook Trigger**: `/webhook/job-application`
+**Expected Input**:
+```json
+{
+  "userName": "string",
+  "userEmail": "string",
+  "action": "job_application", 
+  "jobPostText": "string",
+  "jobPostUrl": "string",
+  "companyName": "string",
+  "positionTitle": "string",
+  "customMessage": "string",
+  "timestamp": "ISO string"
+}
+```
+
+## 🏗️ Project Structure
+
+```
+src/
+├── components/           # React components
+│   ├── Header.js        # Application header
+│   ├── ResumeUpload.js  # Resume upload form
+│   ├── JobApplication.js # Job application form
+│   └── StatusDisplay.js # Status notifications
+├── services/            # API services
+│   └── n8nService.js   # N8n webhook integration
+├── App.js              # Main application component
+├── App.css             # Application styles
+└── index.js            # Application entry point
+```
+
+## 🚦 Workflow Process
+
+### Resume Upload Flow
+1. User selects resume file
+2. Client-side validation (type, size)
+3. Form data sent to n8n webhook
+4. N8n processes and stores file
+5. AI extracts skills and experience
+6. Success confirmation displayed
+
+### Job Application Flow
+1. User inputs job post details
+2. Data sent to n8n webhook
+3. AI generates personalized email content
+4. JavaScript extracts recruiter email
+5. Gmail API sends application
+6. Success confirmation displayed
+
+## 🔒 Security Features
+
+- File type validation
+- File size limits
+- HTTPS communication
+- Environment variable configuration
+- Input sanitization
+- Error message sanitization
+
+## 🌐 Available Scripts
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
 
 ### `npm run build`
+Builds the app for production to the `build` folder
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### `npm test`
+Launches the test runner in interactive watch mode
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🤝 Contributing
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+**ApplyBotX** - Automating the future of job applications with AI-powered workflows.
 
 ### Code Splitting
 

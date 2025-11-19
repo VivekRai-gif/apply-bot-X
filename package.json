@@ -1,6 +1,9 @@
 {
   "name": "apply-bot-x",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "ApplyBotX - AI-powered job application automation system with n8n integration",
+  "keywords": ["react", "n8n", "job-automation", "ai", "resume-processing", "email-automation"],
+  "author": "ApplyBotX Development Team",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
