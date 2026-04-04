@@ -19,7 +19,7 @@ const ResumeUpload = ({ onSubmit, userProfile }) => {
         alert('File size must be less than 5MB');
         return;
       }
-      
+            //..
       setSelectedFile(file);
     }
   };

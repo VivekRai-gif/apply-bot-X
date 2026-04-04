@@ -61,8 +61,7 @@ export const MESSAGES = {
     requiredFields: 'Please fill in all required fields.',
     invalidEmail: 'Please enter a valid email address.',
     jobPostTooShort: 'Job post should be at least 100 characters long.'
-  },
-  
+  },  
   loading: {
     uploadingResume: 'Uploading and processing resume...',
     sendingEmail: 'Generating email and sending to recruiter...',
@@ -113,7 +112,7 @@ export const N8N_CONFIG = {
     resumeUpload: process.env.REACT_APP_N8N_RESUME_WEBHOOK || 'https://your-n8n-instance.com/webhook/resume-upload',
     jobApplication: process.env.REACT_APP_N8N_JOB_APPLICATION_WEBHOOK || 'https://your-n8n-instance.com/webhook/job-application'
   },
-  
+  resolve bububvuv
   // Webhook payload structure
   payloadStructure: {
     resumeUpload: {
